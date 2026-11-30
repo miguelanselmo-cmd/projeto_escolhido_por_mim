@@ -29,7 +29,7 @@ class VisualizarProjetosView(ft.View):
             controls=self.lista_projetos,
             expand=True,
             scroll=ft.ScrollMode.AUTO,
-            width=720,
+            width=900,
             spacing=12
         )
 
@@ -91,7 +91,7 @@ class VisualizarProjetosView(ft.View):
             dd_status = ft.Dropdown(
                 label="Status",
                 value=proj["status"],
-                width=145,
+                width=190,
                 color="#381E38",
                 label_style=ft.TextStyle(color="#381E38"),
                 border_color="#381E38",

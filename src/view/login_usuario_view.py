@@ -49,10 +49,17 @@ class LoginUsuarioView(ft.View):
             on_click=self.fazer_login
         )
 
-        self.btn_ir_cadastro = ft.TextButton(
-            content=ft.Text("Não tem conta? Cadastre-se", color="#381E38"),
-            on_click=lambda _: self.pg.navigate("/cadastro")
-        )
+        pergunta = ft.Text("Não tem uma conta?",
+                           color="#381E38")
+
+        btn_cadastrar = ft.GestureDetector(content=ft.Text("Cadastre-se aqui.",style=ft.TextStyle(weight=ft.FontWeight.BOLD), color="#381E38"),
+                                                mouse_cursor=ft.MouseCursor.CLICK,
+                                                on_tap=lambda _: self.pg.navigate("/cadastro"))
+
+        linha_cadastrar=ft.Row(
+             controls=[pergunta,
+                       btn_cadastrar],
+                       alignment="center")
 
         self.container_login = ft.Container(
             content=ft.Column(
@@ -60,7 +67,7 @@ class LoginUsuarioView(ft.View):
                     self.campo_login,
                     self.campo_senha,
                     self.btn_entrar,
-                    self.btn_ir_cadastro
+                    linha_cadastrar
                 ],
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 spacing=15
