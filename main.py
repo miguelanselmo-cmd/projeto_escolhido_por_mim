@@ -1,53 +1,62 @@
 import flet as ft
 from src.view.cadastro_usuario import CadastroUsuarioView
 from src.view.login_usuario_view import LoginUsuarioView
-from src.view.projetos_view import ProjetosView
 from src.view.principal_view import PrincipalView
+from src.view.projeto_view import ProjetoView
 from src.view.visualizar_projetos import VisualizarProjetosView
 from src.view.totalizador_cliente import TotalizadorClienteView
 
 def main(pg: ft.Page):
+    pg.window.width = 900
+    pg.window.height = 700
     pg.title = "Projetos de Freelancer"
 
     def navegacao(componente):
         item_clicado = componente.control.selected_index
         if item_clicado == 0:
-            pg.navigate("/projetos")
+            pg.navigate("/principal")
         elif item_clicado == 1:
-            pg.navigate("/visualizarprojetos")
+            pg.navigate("/projetos")
         elif item_clicado == 2:
-            pg.navigate("/totalizadorcliente")
+            pg.navigate("/visualizarprojetos")
         elif item_clicado == 3:
+            pg.navigate("/totalizadorcliente")
+        elif item_clicado == 4:
             pg.navigate("/login")
 
     barra_navegacao = ft.NavigationBar(
-        bgcolor="#EDE8E2",
-        indicator_color="#859458",
+        bgcolor="#E9EBE2",
+        indicator_color="#B5945B",
         destinations=[
             ft.NavigationBarDestination(
-                icon=ft.Icon(ft.Icons.ADD_TASK, color="#381E38"),
-                selected_icon=ft.Icon(ft.Icons.ADD_TASK, color="#381E38"),
-                label="Novo Projeto",
+                icon=ft.Icon(ft.Icons.HOME, color="#381E38"),
+                selected_icon=ft.Icon(ft.Icons.HOME, color="#381E38"),
+                label="Início"
+            ),
+            ft.NavigationBarDestination(
+                icon=ft.Icon(ft.Icons.ADD_CIRCLE_OUTLINE, color="#381E38"),
+                selected_icon=ft.Icon(ft.Icons.ADD_CIRCLE_OUTLINE, color="#381E38"),
+                label="Novo Projeto"
             ),
             ft.NavigationBarDestination(
                 icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#381E38"),
                 selected_icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#381E38"),
-                label="Visualizar Projetos",
+                label="Projetos"
             ),
             ft.NavigationBarDestination(
                 icon=ft.Icon(ft.Icons.ATTACH_MONEY, color="#381E38"),
                 selected_icon=ft.Icon(ft.Icons.ATTACH_MONEY, color="#381E38"),
-                label="Totalizador",
+                label="Totalizador"
             ),
             ft.NavigationBarDestination(
                 icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#381E38"),
                 selected_icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#381E38"),
-                label="Sair",
+                label="Sair"
             ),
         ],
         label_behavior=ft.NavigationBarLabelBehavior.ALWAYS_SHOW,
         on_change=navegacao,
-        height=67,
+        height=67
     )
 
     def roteamento(e=None):
@@ -60,20 +69,20 @@ def main(pg: ft.Page):
             tela_login = LoginUsuarioView(pg)
             pg.views.append(tela_login)
 
-        elif pg.route == "/projetos":
-            tela_projetos = ProjetosView(pg)
-            tela_projetos.navigation_bar = barra_navegacao
-            pg.views.append(tela_projetos)
-
         elif pg.route == "/principal":
             tela_principal = PrincipalView(pg)
             tela_principal.navigation_bar = barra_navegacao
             pg.views.append(tela_principal)
 
+        elif pg.route == "/projetos":
+            tela_projetos = ProjetoView(pg)
+            tela_projetos.navigation_bar = barra_navegacao
+            pg.views.append(tela_projetos)
+
         elif pg.route == "/visualizarprojetos":
-            tela_visualizar_projetos = VisualizarProjetosView(pg)
-            tela_visualizar_projetos.navigation_bar = barra_navegacao
-            pg.views.append(tela_visualizar_projetos)
+            tela_visualizar = VisualizarProjetosView(pg)
+            tela_visualizar.navigation_bar = barra_navegacao
+            pg.views.append(tela_visualizar)
 
         elif pg.route == "/totalizadorcliente":
             tela_totalizador = TotalizadorClienteView(pg)

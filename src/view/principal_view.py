@@ -1,14 +1,51 @@
 import flet as ft
+from src.model.projeto_model import Projeto
 
-def PrincipalView(pg: ft.Page):
-    return ft.View(
-        route="/principal",
-        bgcolor="#EDE8E2",
-        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-        vertical_alignment=ft.MainAxisAlignment.CENTER,
-        controls=[
-            ft.Icon(ft.Icons.WORK_OUTLINE, size=64, color="#381E38"),
-            ft.Text("Painel de Projetos de Freelancer", size=24, weight=ft.FontWeight.BOLD, color="#381E38"),
-            ft.Text("Use a barra inferior para cadastrar projetos, gerenciar status ou ver o totalizador.", color="#381E38"),
-        ],
-    )
+class PrincipalView(ft.View):
+    def __init__(self, pg: ft.Page):
+        super().__init__()
+        self.pg = pg
+        self.route = "/principal"
+        self.bgcolor = "#381E38"
+        self.vertical_alignment = ft.MainAxisAlignment.CENTER
+        self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
+        self.usuario = pg.session.store.get("usuario_logado")
+
+        projetos = Projeto.pegar(self.usuario)
+        total_projetos = len(projetos)
+        concluidos = [p for p in projetos if p["status"] == "Concluído"]
+        valor_concluido = sum(float(p["valor"]) for p in concluidos)
+
+        self.titulo = ft.Text(
+            value=f"Bem-vindo, {self.usuario}!",
+            size=26,
+            weight=ft.FontWeight.BOLD,
+            color="#E9EBE2"
+        )
+
+        self.subtitulo = ft.Text(
+            value="Resumo dos Projetos de Freelancer",
+            size=16,
+            color="#B5945B"
+        )
+
+        self.card_resumo = ft.Container(
+            content=ft.Column(
+                controls=[
+                    ft.Text(f"Total de Projetos Cadastrados: {total_projetos}", size=18, weight=ft.FontWeight.BOLD, color="#381E38"),
+                    ft.Text(f"Projetos Concluídos: {len(concluidos)}", size=18, weight=ft.FontWeight.BOLD, color="#381E38"),
+                    ft.Text(f"Faturamento Concluído: R$ {valor_concluido:,.2f}", size=20, weight=ft.FontWeight.BOLD, color="#12a102"),
+                ],
+                spacing=12
+            ),
+            bgcolor="#E9EBE2",
+            width=450,
+            border_radius=20,
+            padding=25
+        )
+
+        self.controls = [
+            self.titulo,
+            self.subtitulo,
+            self.card_resumo
+        ]

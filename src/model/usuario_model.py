@@ -1,23 +1,39 @@
-from src.database.conexao import conectar
+from src.database.conexao import Conexao
 
-class UsuarioModel:
-    @staticmethod
-    def cadastrar(nome, email, senha):
-        conn = conectar()
-        cursor = conn.cursor()
-        sql = "INSERT INTO usuarios (nome, email, senha) VALUES (%s, %s, %s)"
-        cursor.execute(sql, (nome, email, senha))
-        conn.commit()
-        cursor.close()
-        conn.close()
+class Usuario:
+    def __init__(self):
+        pass
 
     @staticmethod
-    def autenticar(email, senha):
-        conn = conectar()
-        cursor = conn.cursor(dictionary=True)
-        sql = "SELECT * FROM usuarios WHERE email = %s AND senha = %s"
-        cursor.execute(sql, (email, senha))
-        usuario = cursor.fetchone()
-        cursor.close()
-        conn.close()
-        return usuario
+    def cadastrar(login: str, nome: str, senha: str) -> bool:
+        conexao, cursor = Conexao().conectar()
+        if conexao is None:
+            return False
+        try:
+            cursor.execute(
+                "INSERT INTO tb_usuarios (login, nome, senha) VALUES (%s, %s, %s);",
+                [login, nome, senha]
+            )
+            conexao.commit()
+            conexao.close()
+            return True
+        except Exception as erro:
+            print(f"ERRO AO CADASTRAR USUÁRIO: {erro}")
+            return False
+
+    @staticmethod
+    def logar(login: str, senha: str):
+        conexao, cursor = Conexao().conectar()
+        if conexao is None:
+            return None
+        try:
+            cursor.execute(
+                "SELECT login, nome FROM tb_usuarios WHERE login = %s AND senha = %s;",
+                [login, senha]
+            )
+            usuario = cursor.fetchone()
+            conexao.close()
+            return usuario
+        except Exception as erro:
+            print(f"ERRO AO LOGAR: {erro}")
+            return None
