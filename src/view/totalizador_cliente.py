@@ -31,7 +31,7 @@ class TotalizadorClienteView(ft.View):
             border_color="#381E38",
             focused_border_color="#B5945B",
             options=[ft.dropdown.Option(c) for c in clientes],
-            on_change=self.calcular_total
+            on_select=self.calcular_total
         )
 
         self.container_filtro = ft.Container(
@@ -40,7 +40,7 @@ class TotalizadorClienteView(ft.View):
             width=380,
             border_radius=20,
             padding=15,
-            alignment=ft.alignment.center
+            alignment=ft.Alignment.CENTER
         )
 
         self.texto_total = ft.Text(
@@ -56,7 +56,7 @@ class TotalizadorClienteView(ft.View):
             width=380,
             border_radius=20,
             padding=15,
-            alignment=ft.alignment.center
+            alignment=ft.Alignment.CENTER
         )
 
         self.coluna_projetos_cliente = ft.Column(
