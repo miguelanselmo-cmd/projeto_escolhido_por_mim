@@ -24,7 +24,7 @@ class PrincipalView(ft.View):
         )
 
         self.subtitulo = ft.Text(
-            value="Resumo dos Projetos de Freelancer",
+            value="Faturamento da Freelancer",
             size=16,
             color="#B5945B"
         )
@@ -34,7 +34,9 @@ class PrincipalView(ft.View):
                 controls=[
                     ft.Text(f"Total de Projetos Cadastrados: {total_projetos}", size=18, weight=ft.FontWeight.BOLD, color="#381E38"),
                     ft.Text(f"Projetos Concluídos: {len(concluidos)}", size=18, weight=ft.FontWeight.BOLD, color="#381E38"),
-                    ft.Text(f"Faturamento Concluído: R$ {valor_concluido:,.2f}", size=20, weight=ft.FontWeight.BOLD, color="#12a102"),
+                    ft.Text(f"Faturamento Concluído: R$ {valor_concluido:,.2f}", size=23, weight=ft.FontWeight.BOLD, color="#207c16" 
+                            if valor_concluido >= 0 
+                                else "#D32F2F"),
                 ],
                 spacing=12
             ),
@@ -47,5 +49,4 @@ class PrincipalView(ft.View):
         self.controls = [
             self.titulo,
             self.subtitulo,
-            self.card_resumo
-        ]
+            self.card_resumo]
