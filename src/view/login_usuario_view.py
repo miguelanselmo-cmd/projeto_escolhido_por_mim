@@ -6,7 +6,7 @@ class LoginUsuarioView(ft.View):
         super().__init__()
         self.pg = pg
         self.route = "/login"
-        self.bgcolor = "#381E38"
+        self.bgcolor = "#F6F5F0"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
@@ -14,45 +14,45 @@ class LoginUsuarioView(ft.View):
             value="Freelancer Manager - Login",
             size=26,
             weight=ft.FontWeight.BOLD,
-            color="#E9EBE2"
+            color="#C86D51"
         )
 
         self.campo_login = ft.TextField(
             label="Usuário (Login)",
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#C86D51",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             width=320,
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B"
+            border_color="#F6F5F0",
+            focused_border_color="#C86D51"
         )
 
         self.campo_senha = ft.TextField(
             label="Senha",
             password=True,
             can_reveal_password=True,
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#C86D51",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             width=320,
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B"
+            border_color="#F6F5F0",
+            focused_border_color="#C86D51"
         )
 
         self.btn_entrar = ft.Button(
             content="Entrar",
-            bgcolor="#B5945B",
-            color="#381E38",
+            bgcolor="#C86D51",
+            color="#F6F5F0",
             width=320,
             on_click=self.fazer_login
         )
 
         pergunta = ft.Text("Não tem uma conta?",
-                           color="#381E38")
+                           color="#F6F5F0")
 
-        btn_cadastrar = ft.GestureDetector(content=ft.Text("Cadastre-se aqui.",style=ft.TextStyle(weight=ft.FontWeight.BOLD), color="#381E38"),
+        btn_cadastrar = ft.GestureDetector(content=ft.Text("Cadastre-se aqui.",style=ft.TextStyle(weight=ft.FontWeight.BOLD), color="#C86D51"),
                                                 mouse_cursor=ft.MouseCursor.CLICK,
                                                 on_tap=lambda _: self.pg.navigate("/cadastro"))
 
@@ -72,7 +72,7 @@ class LoginUsuarioView(ft.View):
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 spacing=15
             ),
-            bgcolor="#E9EBE2",
+            bgcolor="#A3D9C9",
             width=380,
             border_radius=20,
             padding=25

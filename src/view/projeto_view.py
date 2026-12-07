@@ -6,7 +6,7 @@ class ProjetoView(ft.View):
         super().__init__()
         self.pg = pg
         self.route = "/projetos"
-        self.bgcolor = "#381E38"
+        self.bgcolor = "#F6F5F0"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
         self.usuario = pg.session.store.get("usuario_logado")
@@ -15,63 +15,63 @@ class ProjetoView(ft.View):
             value="Cadastrar Projeto Freelancer",
             size=25,
             weight=ft.FontWeight.BOLD,
-            color="#E9EBE2"
+            color="#A3D9C9"
         )
 
         self.campo_nome = ft.TextField(
             label="Nome do Projeto",
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#F6F5F0",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             width=360,
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B"
+            border_color="#F6F5F0",
+            focused_border_color="#C86D51"
         )
 
         self.campo_cliente = ft.TextField(
             label="Cliente",
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#F6F5F0",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             width=360,
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B"
+            border_color="#F6F5F0",
+            focused_border_color="#C86D51"
         )
 
         self.campo_prazo = ft.TextField(
             label="Prazo de Entrega (ex: 15/12/2026)",
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#F6F5F0",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             width=360,
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B"
+            border_color="#F6F5F0",
+            focused_border_color="#C86D51"
         )
 
         self.campo_valor = ft.TextField(
             label="Valor (R$)",
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#F6F5F0",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             width=360,
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B"
+            border_color="#F6F5F0",
+            focused_border_color="#C86D51"
         )
 
         self.dropdown_status = ft.Dropdown(
             label="Status",
             value="Proposta",
             width=360,
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#F6F5F0",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B",
+            border_color="#F6F5F0",
+            focused_border_color="#C86D51",
             options=[
                 ft.dropdown.Option("Proposta"),
                 ft.dropdown.Option("Em Andamento"),
@@ -81,8 +81,8 @@ class ProjetoView(ft.View):
 
         self.btn_salvar = ft.Button(
             content="Incluir Projeto",
-            bgcolor="#B5945B",
-            color="#381E38",
+            bgcolor="#C86D51",
+            color="#F6F5F0",
             width=360,
             on_click=self.cadastrar_projeto
         )
@@ -100,7 +100,7 @@ class ProjetoView(ft.View):
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 spacing=12
             ),
-            bgcolor="#E9EBE2",
+            bgcolor="#A3D9C9",
             width=420,
             border_radius=20,
             padding=20

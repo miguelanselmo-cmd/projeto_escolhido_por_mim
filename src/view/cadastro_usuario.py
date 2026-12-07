@@ -6,7 +6,7 @@ class CadastroUsuarioView(ft.View):
         super().__init__()
         self.pg = pg
         self.route = "/cadastro"
-        self.bgcolor = "#381E38"
+        self.bgcolor = "#F6F5F0"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
@@ -14,54 +14,54 @@ class CadastroUsuarioView(ft.View):
             value="Criar Conta",
             size=26,
             weight=ft.FontWeight.BOLD,
-            color="#E9EBE2"
+            color="#C86D51"
         )
 
         self.campo_nome = ft.TextField(
             label="Nome Completo",
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#C86D51",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             width=320,
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B"
+            border_color="#F6F5F0",
+            focused_border_color="#C86D51"
         )
 
         self.campo_login = ft.TextField(
             label="Usuário (Login)",
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#C86D51",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             width=320,
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B"
+            border_color="#F6F5F0",
+            focused_border_color="#C86D51"
         )
 
         self.campo_senha = ft.TextField(
             label="Senha",
             password=True,
             can_reveal_password=True,
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#C86D51",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             width=320,
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B"
+            border_color="#F6F5F0",
+            focused_border_color="#V"
         )
 
         self.btn_cadastrar = ft.Button(
             content="Cadastrar",
-            bgcolor="#B5945B",
-            color="#381E38",
+            bgcolor="#C86D51",
+            color="#F6F5F0",
             width=320,
             on_click=self.cadastrar_usuario
         )
 
         self.btn_voltar = ft.TextButton(
-            content=ft.Text("Já tenho conta (Voltar)", color="#381E38"),
+            content=ft.Text("Já tenho conta (Voltar)", color="#C86D51"),
             on_click=lambda _: self.pg.navigate("/login")
         )
 
@@ -77,7 +77,7 @@ class CadastroUsuarioView(ft.View):
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 spacing=15
             ),
-            bgcolor="#E9EBE2",
+            bgcolor="#A3D9C9",
             width=380,
             border_radius=20,
             padding=25
