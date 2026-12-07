@@ -20,7 +20,7 @@ class ProjetoView(ft.View):
 
         self.campo_nome = ft.TextField(
             label="Nome do Projeto",
-            color="#F6F5F0",
+            color="#C86D51",
             label_style=ft.TextStyle(color="#F6F5F0"),
             width=360,
             border_radius=20,
@@ -31,7 +31,7 @@ class ProjetoView(ft.View):
 
         self.campo_cliente = ft.TextField(
             label="Cliente",
-            color="#F6F5F0",
+            color="#C86D51",
             label_style=ft.TextStyle(color="#F6F5F0"),
             width=360,
             border_radius=20,
@@ -42,7 +42,7 @@ class ProjetoView(ft.View):
 
         self.campo_prazo = ft.TextField(
             label="Prazo de Entrega (ex: 15/12/2026)",
-            color="#F6F5F0",
+            color="#C86D51",
             label_style=ft.TextStyle(color="#F6F5F0"),
             width=360,
             border_radius=20,
@@ -53,7 +53,7 @@ class ProjetoView(ft.View):
 
         self.campo_valor = ft.TextField(
             label="Valor (R$)",
-            color="#F6F5F0",
+            color="#C86D51",
             label_style=ft.TextStyle(color="#F6F5F0"),
             width=360,
             border_radius=20,
@@ -66,7 +66,7 @@ class ProjetoView(ft.View):
             label="Status",
             value="Proposta",
             width=360,
-            color="#F6F5F0",
+            color="#C86D51",
             label_style=ft.TextStyle(color="#F6F5F0"),
             border_radius=20,
             border_width=2,

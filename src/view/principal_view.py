@@ -32,8 +32,8 @@ class PrincipalView(ft.View):
         self.card_resumo = ft.Container(
             content=ft.Column(
                 controls=[
-                    ft.Text(f"Total de Projetos Cadastrados: {total_projetos}", size=18, weight=ft.FontWeight.BOLD, color="#F6F5F0"),
-                    ft.Text(f"Projetos Concluídos: {len(concluidos)}", size=18, weight=ft.FontWeight.BOLD, color="#F6F5F0"),
+                    ft.Text(f"Total de Projetos Cadastrados: {total_projetos}", size=18, weight=ft.FontWeight.BOLD, color="#C86D51"),
+                    ft.Text(f"Projetos Concluídos: {len(concluidos)}", size=18, weight=ft.FontWeight.BOLD, color="#C86D51"),
                     ft.Text(f"Faturamento Concluído: R$ {valor_concluido:,.2f}", size=23, weight=ft.FontWeight.BOLD, color="#207c16" 
                             if valor_concluido >= 0 
                                 else "#D32F2F"),

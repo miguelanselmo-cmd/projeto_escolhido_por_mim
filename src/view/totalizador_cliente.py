@@ -6,7 +6,7 @@ class TotalizadorClienteView(ft.View):
         super().__init__()
         self.pg = pg
         self.route = "/totalizadorcliente"
-        self.bgcolor = "#381E38"
+        self.bgcolor = "#F6F5F0"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
         self.usuario = pg.session.store.get("usuario_logado")
@@ -16,7 +16,7 @@ class TotalizadorClienteView(ft.View):
             value="Totalizador por Cliente",
             size=25,
             weight=ft.FontWeight.BOLD,
-            color="#E9EBE2"
+            color="#A3D9C9"
         )
 
         clientes = Projeto.pegar_clientes(self.usuario)
@@ -24,19 +24,19 @@ class TotalizadorClienteView(ft.View):
         self.dropdown_clientes = ft.Dropdown(
             label="Selecione o Cliente",
             width=320,
-            color="#381E38",
-            label_style=ft.TextStyle(color="#381E38"),
+            color="#F6F5F0",
+            label_style=ft.TextStyle(color="#F6F5F0"),
             border_radius=20,
             border_width=2,
-            border_color="#381E38",
-            focused_border_color="#B5945B",
+            border_color="#F6F5F0",
+            focused_border_color="#C86D51",
             options=[ft.dropdown.Option(c) for c in clientes],
             on_select=self.calcular_total
         )
 
         self.container_filtro = ft.Container(
             content=self.dropdown_clientes,
-            bgcolor="#E9EBE2",
+            bgcolor="#C86D51",
             width=380,
             border_radius=20,
             padding=15,
@@ -47,12 +47,12 @@ class TotalizadorClienteView(ft.View):
             value="Total Concluído: R$ 0,00",
             size=22,
             weight=ft.FontWeight.BOLD,
-            color="#381E38"
+            color="#C86D51"
         )
 
         self.container_resultado = ft.Container(
             content=self.texto_total,
-            bgcolor="#B5945B",
+            bgcolor="#F6F5F0",
             width=380,
             border_radius=20,
             padding=15,
@@ -88,12 +88,12 @@ class TotalizadorClienteView(ft.View):
             item = ft.Container(
                 content=ft.Row(
                     controls=[
-                        ft.Text(f"{p['nome_projeto']}", weight=ft.FontWeight.BOLD, color="#381E38", expand=True),
-                        ft.Text(f"R$ {float(p['valor']):,.2f}", color="#381E38"),
+                        ft.Text(f"{p['nome_projeto']}", weight=ft.FontWeight.BOLD, color="#C86D51", expand=True),
+                        ft.Text(f"R$ {float(p['valor']):,.2f}", color="#C86D51"),
                         ft.Text(f"[{p['status']}]", weight=ft.FontWeight.BOLD, color=cor_status)
                     ]
                 ),
-                bgcolor="#E9EBE2",
+                bgcolor="#A3D9C9",
                 border_radius=12,
                 padding=10
             )

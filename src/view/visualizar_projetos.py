@@ -6,7 +6,7 @@ class VisualizarProjetosView(ft.View):
         super().__init__()
         self.pg = pg
         self.route = "/visualizarprojetos"
-        self.bgcolor = "#381E38"
+        self.bgcolor = "#F6F5F0"
         self.vertical_alignment = ft.MainAxisAlignment.CENTER
         self.horizontal_alignment = ft.CrossAxisAlignment.CENTER
         self.usuario = pg.session.store.get("usuario_logado")
@@ -16,13 +16,13 @@ class VisualizarProjetosView(ft.View):
             value="Projetos Cadastrados",
             size=25,
             weight=ft.FontWeight.BOLD,
-            color="#E9EBE2"
+            color="#A3D9C9"
         )
 
         self.sub_frame = ft.Text(
             value="Altere os dados ou status e clique no ícone de salvar, ou exclua o projeto:",
             size=14,
-            color="#B5945B"
+            color="#C86D51"
         )
 
         self.coluna_lista = ft.Column(
@@ -52,50 +52,50 @@ class VisualizarProjetosView(ft.View):
                 label="Projeto",
                 value=proj["nome_projeto"],
                 width=160,
-                color="#381E38",
-                label_style=ft.TextStyle(color="#381E38"),
-                border_color="#381E38",
-                focused_border_color="#B5945B"
+                color="#C86D51",
+                label_style=ft.TextStyle(color="#F6F5F0"),
+                border_color="#F6F5F0",
+                focused_border_color="#C86D51"
             )
 
             txt_cliente = ft.TextField(
                 label="Cliente",
                 value=proj["cliente"],
                 width=130,
-                color="#381E38",
-                label_style=ft.TextStyle(color="#381E38"),
-                border_color="#381E38",
-                focused_border_color="#B5945B"
+                color="#C86D51",
+                label_style=ft.TextStyle(color="#F6F5F0"),
+                border_color="#F6F5F0",
+                focused_border_color="#C86D51"
             )
 
             txt_prazo = ft.TextField(
                 label="Prazo",
                 value=proj["prazo_entrega"],
                 width=110,
-                color="#381E38",
-                label_style=ft.TextStyle(color="#381E38"),
-                border_color="#381E38",
-                focused_border_color="#B5945B"
+                color="#C86D51",
+                label_style=ft.TextStyle(color="#F6F5F0"),
+                border_color="#F6F5F0",
+                focused_border_color="#C86D51"
             )
 
             txt_valor = ft.TextField(
                 label="Valor (R$)",
                 value=str(proj["valor"]),
                 width=100,
-                color="#381E38",
-                label_style=ft.TextStyle(color="#381E38"),
-                border_color="#381E38",
-                focused_border_color="#B5945B"
+                color="#C86D51",
+                label_style=ft.TextStyle(color="#F6F5F0"),
+                border_color="#F6F5F0",
+                focused_border_color="#C86D51"
             )
 
             dd_status = ft.Dropdown(
                 label="Status",
                 value=proj["status"],
                 width=190,
-                color="#381E38",
-                label_style=ft.TextStyle(color="#381E38"),
-                border_color="#381E38",
-                focused_border_color="#B5945B",
+                color="#C86D51",
+                label_style=ft.TextStyle(color="#F6F5F0"),
+                border_color="#F6F5F0",
+                focused_border_color="#C86D51",
                 options=[
                     ft.dropdown.Option("Proposta"),
                     ft.dropdown.Option("Em Andamento"),
@@ -105,8 +105,8 @@ class VisualizarProjetosView(ft.View):
 
             btn_salvar_edicao = ft.IconButton(
                 icon=ft.Icons.SAVE,
-                bgcolor="#B5945B",
-                icon_color="#381E38",
+                bgcolor="#C86D51",
+                icon_color="#A3D9C9",
                 tooltip="Salvar alterações",
                 on_click=lambda e, pid=id_proj, n=txt_nome, c=txt_cliente, p=txt_prazo, v=txt_valor, s=dd_status: self.editar_projeto(pid, n, c, p, v, s)
             )
@@ -134,7 +134,7 @@ class VisualizarProjetosView(ft.View):
                     wrap=True,
                     alignment=ft.MainAxisAlignment.CENTER
                 ),
-                bgcolor="#E9EBE2",
+                bgcolor="#A3D9C9",
                 border_radius=15,
                 padding=10
             )
