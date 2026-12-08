@@ -30,27 +30,27 @@ def main(pg: ft.Page):
         destinations=[
             ft.NavigationBarDestination(
                 icon=ft.Icon(ft.Icons.HOME, color="#C86D51"),
-                selected_icon=ft.Icon(ft.Icons.HOME, color="#C86D51"),
+                selected_icon=ft.Icon(ft.Icons.HOME, color="#F6F5F0"),
                 label="Início"
             ),
             ft.NavigationBarDestination(
                 icon=ft.Icon(ft.Icons.ADD_CIRCLE_OUTLINE, color="#C86D51"),
-                selected_icon=ft.Icon(ft.Icons.ADD_CIRCLE_OUTLINE, color="#C86D51"),
+                selected_icon=ft.Icon(ft.Icons.ADD_CIRCLE_OUTLINE, color="#F6F5F0"),
                 label="Novo Projeto"
             ),
             ft.NavigationBarDestination(
                 icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#C86D51"),
-                selected_icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#C86D51"),
+                selected_icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#F6F5F0"),
                 label="Projetos"
             ),
             ft.NavigationBarDestination(
                 icon=ft.Icon(ft.Icons.ATTACH_MONEY, color="#C86D51"),
-                selected_icon=ft.Icon(ft.Icons.ATTACH_MONEY, color="#C86D51"),
+                selected_icon=ft.Icon(ft.Icons.ATTACH_MONEY, color="#F6F5F0"),
                 label="Totalizador"
             ),
             ft.NavigationBarDestination(
                 icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#C86D51"),
-                selected_icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#C86D51"),
+                selected_icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#F6F5F0"),
                 label="Sair"
             ),
         ],
