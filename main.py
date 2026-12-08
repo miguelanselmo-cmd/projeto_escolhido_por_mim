@@ -25,32 +25,32 @@ def main(pg: ft.Page):
             pg.navigate("/login")
 
     barra_navegacao = ft.NavigationBar(
-        bgcolor="#E9EBE2",
-        indicator_color="#B5945B",
+        bgcolor="#F6F5F0",
+        indicator_color="#A3D9C9",
         destinations=[
             ft.NavigationBarDestination(
-                icon=ft.Icon(ft.Icons.HOME, color="#381E38"),
-                selected_icon=ft.Icon(ft.Icons.HOME, color="#381E38"),
+                icon=ft.Icon(ft.Icons.HOME, color="#C86D51"),
+                selected_icon=ft.Icon(ft.Icons.HOME, color="#C86D51"),
                 label="Início"
             ),
             ft.NavigationBarDestination(
-                icon=ft.Icon(ft.Icons.ADD_CIRCLE_OUTLINE, color="#381E38"),
-                selected_icon=ft.Icon(ft.Icons.ADD_CIRCLE_OUTLINE, color="#381E38"),
+                icon=ft.Icon(ft.Icons.ADD_CIRCLE_OUTLINE, color="#C86D51"),
+                selected_icon=ft.Icon(ft.Icons.ADD_CIRCLE_OUTLINE, color="#C86D51"),
                 label="Novo Projeto"
             ),
             ft.NavigationBarDestination(
-                icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#381E38"),
-                selected_icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#381E38"),
+                icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#C86D51"),
+                selected_icon=ft.Icon(ft.Icons.LIST_ALT_ROUNDED, color="#C86D51"),
                 label="Projetos"
             ),
             ft.NavigationBarDestination(
-                icon=ft.Icon(ft.Icons.ATTACH_MONEY, color="#381E38"),
-                selected_icon=ft.Icon(ft.Icons.ATTACH_MONEY, color="#381E38"),
+                icon=ft.Icon(ft.Icons.ATTACH_MONEY, color="#C86D51"),
+                selected_icon=ft.Icon(ft.Icons.ATTACH_MONEY, color="#C86D51"),
                 label="Totalizador"
             ),
             ft.NavigationBarDestination(
-                icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#381E38"),
-                selected_icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#381E38"),
+                icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#C86D51"),
+                selected_icon=ft.Icon(ft.Icons.EXIT_TO_APP, color="#C86D51"),
                 label="Sair"
             ),
         ],
